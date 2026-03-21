@@ -43,6 +43,7 @@ SCRIPT
 	elif [ "$numero" -eq 6 ]; then
 		echo "Programa terminado"
 		pkill -f consolidar.sh #p para seleccionarlo por nombre y -f busca  en toda la linea de comandos (el SCRIPT tecnicamente se llama bash y puede que no lo come sin eso)
+		rm -r ~/EPNro1 
 		exit 0
 	else 
 		echo "Numero no en las opciones."
