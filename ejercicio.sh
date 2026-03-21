@@ -3,18 +3,14 @@
 numero=0 
 echo "--MENU DE OPCIONES--"
 echo -e " 1) Crear Entorno \n 2) Correr Proceso \n 3) Listado de alumnos (ordenado por padron) \n 4) 10 notas mas altas del listado \n 5) Datos del usuario \n 6) Salir"
-read -p "Introducir numero de opcion:" numero 
+read -p "Introducir numero de opcion:" numero
 while [ "$numero" -gt 0 ] && [ "$numero" -lt 7 ]; do
-	if [ ! -d "EPNro1" ] && [ "$numero" -ne 1 ]; then
+	if [ ! -d "EPNro1" ] && [ "$numero" -ne 1 ] && [ "$numero" -ne 6 ]; then
 		echo "El entorno no existe"
 		echo "Primero debe ejecutar la opcion 1 y luego la 2 antes de poder realizar el resto de las opciones"
-		read -p "Introducir numero de opcion:" numero
 	elif [ "$numero" -eq 1 ]; then
-		mkdir EPNro1
-		cd EPNro1
-		mkdir entrada | mkdir salida | mkdir procesado
-		echo "El entorno fue creado"
-		cd .. 
+		mkdir -p EPNro1/{entrada,salida,procesado}
+            	echo "El entorno fue creado con éxito." 
 	elif [ "$numero" -eq 2 ]; then 
 		echo -e "101,Ailen Rodriguez,cunnington@fi.uba.ar,9\n122332,Juan Lopez,jlopez@fi.uba.ar,8\n100998,Pedro Valdéz,pvaldez@fi.uba.ar,5" > EPNro1/entrada/alumno1.txt
 		echo -e "102,Juan Gomez, gomezjuan@fi.uba.ar,7 \n89032,Carla Simone,csimone@fi.uba.ar,7\n77542,Franco Lomba,flomba@fi.uba.ar,10" > EPNro1/entrada/alumno2.txt
