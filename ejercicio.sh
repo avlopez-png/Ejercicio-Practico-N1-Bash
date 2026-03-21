@@ -22,7 +22,6 @@ export FILENAME=archivo
 cat EPNro1/entrada/* >> EPNro1/salida/$FILENAME.txt
 mv EPNro1/entrada/* EPNro1/procesado/
 SCRIPT
-		chmod +x EPNro1/consolidar.sh #permiso (changemode +ejecucion)
 		bash EPNro1/consolidar.sh & #lanzamos (& = para que el menu no quede trabado)
 		echo "Proceso terminado" 
 	elif [ "$numero" -gt 2 ] && [ "$numero" -lt 6 ]; then
